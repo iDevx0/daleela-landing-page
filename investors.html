@@ -8,6 +8,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-BV9NT964');</script>
 <!-- End Google Tag Manager -->
+<!-- Meta Pixel (loads immediately) -->
+<link rel="preconnect" href="https://connect.facebook.net">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1084939266838453');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daleela</title>
@@ -160,6 +168,9 @@ button.btn{border:0;cursor:pointer;font-family:inherit;width:100%}
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-BV9NT964"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<!-- Meta Pixel (noscript) -->
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1084939266838453&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel (noscript) -->
 
 <section class="hero">
   <div class="glow g1"></div><div class="glow g2"></div>
@@ -248,6 +259,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var inFS=function(){return document.fullscreenElement||document.webkitFullscreenElement;};
   window.dataLayer=window.dataLayer||[];
 
+  /* Meta Pixel: send an event only if the pixel is on the page */
+  function metaTrack(name,params){ if(typeof fbq!=='undefined'){ fbq('trackCustom',name,params||{}); } }
+
+  /* every button/link with data-cta reports its click to Meta */
+  document.querySelectorAll('[data-cta]').forEach(function(el){
+    el.addEventListener('click',function(){ metaTrack('landing_cta_click',{cta:el.getAttribute('data-cta')}); });
+  });
+
   function goFullscreen(){
     try{
       var req=frame.requestFullscreen||frame.webkitRequestFullscreen;
@@ -263,6 +282,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){});
     if(isPhone()) goFullscreen();
     dataLayer.push({event:'care_demo_video_open'});
+    metaTrack('care_demo_video_open');
   }
   function close(){
     vid.pause();
@@ -289,7 +309,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   ['canplay','playing'].forEach(function(ev){vid.addEventListener(ev,function(){frame.classList.add('ready');});});
   vid.addEventListener('waiting',function(){frame.classList.remove('ready');});
-  vid.addEventListener('ended',function(){dataLayer.push({event:'care_demo_video_complete'});});
+  vid.addEventListener('ended',function(){
+    dataLayer.push({event:'care_demo_video_complete'});
+    metaTrack('care_demo_video_complete');
+  });
 })();
 </script>
 </body>
